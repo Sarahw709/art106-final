@@ -1,0 +1,215 @@
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Serif";
+  src: url("fonts/instrument-serif-400-italic.woff2") format("woff2");
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-400.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-500.woff2") format("woff2");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Instrument Sans";
+  src: url("fonts/instrument-sans-700.woff2") format("woff2");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --paper: #f4f1ea;
+  --ink: #171412;
+  --quiet: #514c46;
+  --line: rgba(23, 20, 18, 0.16);
+  --serif: "Instrument Serif", "Iowan Old Style", Palatino, "Palatino Linotype", Georgia, serif;
+  --sans: "Instrument Sans", "Avenir Next", "Segoe UI", Helvetica, Arial, sans-serif;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+body {
+  min-height: 100dvh;
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+p {
+  margin: 0;
+}
+
+::selection {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.page {
+  min-height: 100dvh;
+  padding: clamp(14px, 2vw, 28px);
+}
+
+.sheet {
+  min-height: calc(100dvh - clamp(28px, 4vw, 56px));
+  border: 1px solid var(--line);
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  padding: clamp(20px, 3.2vw, 44px) clamp(20px, 4vw, 56px);
+}
+
+.bar {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1rem;
+  font-size: 0.72rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+header.bar {
+  padding-bottom: 1.15rem;
+  border-bottom: 1px solid var(--line);
+}
+
+footer.bar {
+  padding-top: 1.15rem;
+  border-top: 1px solid var(--line);
+}
+
+main {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: clamp(1.35rem, 3vh, 2rem);
+  padding: clamp(1.75rem, 5vh, 3.25rem) 0 clamp(1.25rem, 3vh, 2rem);
+}
+
+h1 {
+  margin: 0;
+  max-width: 8ch;
+  font-family: var(--serif);
+  font-weight: 400;
+  font-size: clamp(3.6rem, 8vw, 7rem);
+  line-height: 0.84;
+  letter-spacing: -0.035em;
+}
+
+h1 span,
+h1 em {
+  display: block;
+}
+
+h1 em {
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.03em;
+}
+
+h2 {
+  margin: 2.5rem 0 0;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+main > p {
+  max-width: 38rem;
+  margin: 0;
+  padding-bottom: 2.25rem;
+  line-height: 1.6;
+}
+
+h3 {
+  max-width: 32rem;
+  margin: 2.75rem 0 0.35rem;
+  font-family: var(--sans);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--quiet);
+}
+
+.still,
+video {
+  display: block;
+  width: min(100%, 32rem);
+  height: auto;
+  margin: 0;
+  background: #171412;
+}
+
+.still {
+  background: transparent;
+}
+
+.still img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+h3.bonus {
+  margin-top: 5.5rem;
+}
+
+@media (max-width: 640px) {
+  .bar {
+    font-size: 0.65rem;
+    letter-spacing: 0.16em;
+  }
+
+  h1 {
+    font-size: clamp(3.7rem, 20vw, 5.4rem);
+  }
+}
+
+@media print {
+  .page {
+    padding: 0;
+  }
+
+  .sheet {
+    min-height: 100vh;
+    border-color: #cfcabe;
+  }
+}
