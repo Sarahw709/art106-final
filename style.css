@@ -179,6 +179,9 @@ video {
 }
 
 .still {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(1.35rem, 3vh, 2rem);
   background: transparent;
 }
 
